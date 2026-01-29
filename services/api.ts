@@ -24,6 +24,17 @@ export const api = {
     if (!res.ok) throw new Error('Failed to save puzzle');
   },
 
+  async recordSolve(puzzleId: string, solveTime: number): Promise<{ isNewRecord: boolean; bestTime: number; timesPlayed: number }> {
+    const res = await fetch(`${API_BASE}/puzzles/${puzzleId}/solve`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ solveTime }),
+    });
+    if (!res.ok) throw new Error('Failed to record solve');
+    const data = await res.json();
+    return data;
+  },
+
   async delete(id: string): Promise<void> {
     const res = await fetch(`${API_BASE}/puzzles/${id}`, {
       method: 'DELETE',

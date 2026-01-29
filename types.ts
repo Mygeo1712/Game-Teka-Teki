@@ -31,6 +31,9 @@ export interface Puzzle {
   height: number;
   placedWords: PlacedWord[];
   grid: (string | null)[][];
+  difficulty?: string;
+  bestTime?: number;
+  timesPlayed?: number;
 }
 
 export interface PlayerState {
@@ -38,4 +41,11 @@ export interface PlayerState {
   isFinished: boolean;
   startTime: number;
   endTime?: number;
+  solveTime?: number;
+}
+
+export interface SolveRecord {
+  puzzleId: string;
+  solveTime: number;
+  solvedAt: number;
 }

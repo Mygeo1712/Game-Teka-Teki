@@ -59,15 +59,20 @@ const LandingPage: React.FC<Props> = ({ puzzles, onDelete }) => {
                 <h4 className="text-xl font-bold text-slate-900 mb-2 truncate group-hover:text-indigo-600 transition-colors">
                   {p.title || 'Untitled'}
                 </h4>
-                <p className="text-sm text-slate-500 mb-6 flex items-center gap-1">
+                <p className="text-sm text-slate-500 mb-2 flex items-center gap-1">
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                   </svg>
                   {new Date(p.createdAt).toLocaleDateString()}
                 </p>
+                {p.bestTime && (
+                  <p className="text-xs text-indigo-600 font-semibold mb-6">
+                    🏆 Best: {Math.floor(p.bestTime / 60)}:{String(p.bestTime % 60).padStart(2, '0')}s ({p.timesPlayed} plays)
+                  </p>
+                )}
                 <button 
                   onClick={() => window.location.hash = `#/play/${p.id}`}
-                  className="mt-auto w-full bg-slate-900 text-white py-2 rounded-lg font-semibold hover:bg-slate-800 transition-colors flex items-center justify-center gap-2"
+                  className="mt-auto w-full bg-slate-900 text-white py-2 rounded-lg font-semibold hover:bg-slate-800 transition-colors"
                 >
                   Play
                 </button>

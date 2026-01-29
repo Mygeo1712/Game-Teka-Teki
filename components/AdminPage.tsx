@@ -16,7 +16,7 @@ const AdminPage: React.FC<Props> = ({ onPublish }) => {
     { word: '', clue: '' }
   ]);
   const [grid, setGrid] = useState<{ 
-    placedWords: any[], width: number, height: number, success: boolean 
+    placedWords: any[], width: number, height: number, success: boolean, difficulty?: string 
   } | null>(null);
 
   const add = () => {
@@ -76,7 +76,8 @@ const AdminPage: React.FC<Props> = ({ onPublish }) => {
       width: grid.width,
       height: grid.height,
       placedWords: grid.placedWords,
-      grid: solution
+      grid: solution,
+      difficulty: grid.difficulty
     };
 
     onPublish(puzzle);
@@ -157,6 +158,24 @@ const AdminPage: React.FC<Props> = ({ onPublish }) => {
 
       <div className="space-y-6 lg:sticky lg:top-24">
         <h3 className="text-xl font-bold text-slate-800 px-1">Preview</h3>
+
+        {grid && grid.success && (
+          <div className="bg-white p-4 rounded-lg border border-slate-200">
+            <div className="flex items-center justify-between mb-3">
+              <span className="text-sm text-slate-600">Difficulty:</span>
+              <span className={`px-3 py-1 rounded-full text-xs font-bold text-white ${
+                grid.difficulty === 'Hard' ? 'bg-red-500' :
+                grid.difficulty === 'Medium' ? 'bg-amber-500' :
+                'bg-green-500'
+              }`}>
+                {grid.difficulty || 'Unknown'}
+              </span>
+            </div>
+            <div className="text-xs text-slate-500 text-center">
+              {grid.placedWords.length} words • {grid.width}x{grid.height} grid
+            </div>
+          </div>
+        )}
         
         {grid ? (
           <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">

@@ -4,6 +4,7 @@ import AdminPage from './components/AdminPage';
 import PlayerPage from './components/PlayerPage';
 import LandingPage from './components/LandingPage';
 import { api } from './services/api';
+import { ThemeProvider, useTheme } from './context/ThemeContext';
 
 const App: React.FC = () => {
   const [view, setView] = useState<'landing' | 'admin' | 'player'>('landing');
@@ -73,8 +74,8 @@ const App: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col text-slate-900">
-      <header className="bg-white border-b border-slate-200 sticky top-0 z-50">
+    <div className="min-h-screen bg-slate-50 dark:bg-slate-900 flex flex-col text-slate-900 dark:text-slate-100">
+      <header className="bg-white dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 sticky top-0 z-50">
         <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
           <div 
             className="flex items-center gap-2 cursor-pointer group" 
@@ -144,4 +145,29 @@ const App: React.FC = () => {
   );
 };
 
-export default App;
+const AppWithTheme: React.FC = () => {
+  return (
+    <ThemeProvider>
+      <AppContent />
+    </ThemeProvider>
+  );
+};
+
+const AppContent: React.FC = () => {
+  const { dark, toggle } = useTheme();
+
+  return (
+    <div className={dark ? 'dark' : ''}>
+      <App />
+      <button
+        onClick={toggle}
+        className="fixed bottom-6 right-6 w-12 h-12 rounded-full bg-slate-800 text-white dark:bg-slate-200 dark:text-slate-800 flex items-center justify-center hover:shadow-lg transition shadow-md z-40"
+        title={dark ? 'Light mode' : 'Dark mode'}
+      >
+        {dark ? '☀️' : '🌙'}
+      </button>
+    </div>
+  );
+};
+
+export default AppWithTheme;
