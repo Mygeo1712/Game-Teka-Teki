@@ -1,0 +1,6 @@
+
+{
+  "name": "CrossGen - Pro Crossword Creator & Player",
+  "description": "A full-stack crossword puzzle application featuring an automated grid generation algorithm, admin panel for creators, and an interactive player interface.",
+  "requestFramePermissions": []
+}
